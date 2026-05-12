@@ -1,0 +1,153 @@
+.page { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+/* ── HEADER ───────────────────────────────── */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0; z-index: 100; gap: 16px;
+}
+.headerLeft { display: flex; align-items: center; gap: 20px; flex: 1; min-width: 0; }
+.logo {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 24px; letter-spacing: 4px; color: var(--accent);
+  flex-shrink: 0;
+}
+.headerRight { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.userPill {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 12px;
+  cursor: pointer; transition: border-color 0.15s;
+}
+.userPill:hover { border-color: var(--border2); }
+.avatar {
+  width: 26px; height: 26px; border-radius: 6px;
+  background: var(--accent); color: #000;
+  font-family: 'Bebas Neue', cursive; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.userName { font-size: 13px; font-weight: 500; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.signOut {
+  background: transparent; border: 1px solid var(--border);
+  border-radius: 7px; color: var(--muted);
+  padding: 6px 12px; font-size: 12px; font-family: 'DM Mono', monospace;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.signOut:hover { border-color: var(--danger); color: var(--danger); }
+
+/* ── MAIN ─────────────────────────────────── */
+.main { flex: 1; overflow-y: auto; padding: 28px 32px; background: var(--bg); }
+
+/* ── NAV TABS ─────────────────────────────── */
+.mainNav {
+  display: flex; gap: 2px; margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.mainTab {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 18px; font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer; color: var(--muted); border: none; background: transparent;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s;
+  white-space: nowrap;
+}
+.mainTabActive { color: var(--accent); border-bottom-color: var(--accent); }
+.mainTab:hover:not(.mainTabActive) { color: var(--text); }
+.navBadge {
+  background: var(--danger); color: #fff;
+  font-size: 9px; padding: 2px 5px; border-radius: 8px;
+  font-family: 'DM Mono', monospace; letter-spacing: 0;
+}
+
+/* ── EMPTY STATE ──────────────────────────── */
+.emptyState {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; height: 60vh; gap: 12px; text-align: center;
+  color: var(--muted);
+}
+.emptyIcon { font-size: 52px; opacity: 0.18; }
+.emptyState h2 { font-family: 'Bebas Neue', cursive; font-size: 28px; letter-spacing: 2px; color: var(--text); opacity: 0.3; }
+.emptyState p { font-size: 13px; max-width: 260px; line-height: 1.6; }
+
+/* ── VEHICLE HEADER ───────────────────────── */
+.vehHeader {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 22px; gap: 16px; flex-wrap: wrap;
+}
+.vehInfo {}
+.vehTitle { font-family: 'Bebas Neue', cursive; font-size: 44px; letter-spacing: 2px; line-height: 1; }
+.vehMeta {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted);
+  margin-top: 6px; display: flex; gap: 14px; flex-wrap: wrap;
+}
+.vehActions { display: flex; gap: 7px; align-items: flex-start; flex-wrap: wrap; }
+
+/* ── STATS ────────────────────────────────── */
+.statsRow { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 22px; }
+
+/* ── FILTER TABS ──────────────────────────── */
+.filterTabs { display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap; }
+.filterTab {
+  padding: 5px 13px; border-radius: 20px;
+  font-size: 11px; font-family: 'DM Mono', monospace;
+  cursor: pointer; border: 1px solid var(--border);
+  background: transparent; color: var(--muted); transition: all 0.15s;
+}
+.filterActive { background: var(--accent); color: #000; border-color: var(--accent); }
+.filterTab:hover:not(.filterActive) { color: var(--text); border-color: var(--border2); }
+
+/* ── LOG ENTRIES ──────────────────────────── */
+.logList { display: flex; flex-direction: column; gap: 9px; }
+.emptyLog {
+  text-align: center; padding: 48px 20px; color: var(--muted);
+  border: 1px dashed var(--border); border-radius: 10px;
+  font-size: 13px; line-height: 1.8;
+}
+.logEntry {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 15px 17px;
+  display: grid; grid-template-columns: 48px 1fr auto;
+  gap: 14px; align-items: start;
+  position: relative; overflow: hidden; transition: border-color 0.15s;
+}
+.logEntry::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--cat-color, #666);
+}
+.logEntry:hover { border-color: var(--border2); }
+.logDate { text-align: center; }
+.logDay { font-family: 'Bebas Neue', cursive; font-size: 24px; color: var(--text); line-height: 1; }
+.logMon { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); text-transform: uppercase; }
+.logYr { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); }
+.logBody { min-width: 0; }
+.logCat { font-size: 9px; font-family: 'DM Mono', monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.logTitle { font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+.logNotes { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.logTags { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-family: 'DM Mono', monospace; background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 2px 7px; color: var(--muted); }
+.logMeta { text-align: right; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.logKm { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text2); }
+.logCost { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; color: var(--green); }
+.logActions { display: flex; gap: 4px; margin-top: 4px; }
+
+/* ── RESPONSIVE ───────────────────────────── */
+@media (max-width: 900px) {
+  .statsRow { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .header { padding: 0 16px; }
+  .logo { display: none; }
+  .main { padding: 16px; }
+  .vehTitle { font-size: 34px; }
+  .logEntry { grid-template-columns: 40px 1fr; }
+  .logMeta { display: none; }
+  .statsRow { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 500px) {
+  .mainTab { padding: 10px 12px; font-size: 10px; }
+  .vehActions { width: 100%; }
+}
