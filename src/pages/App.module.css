@@ -46,6 +46,9 @@
 .mainNav {
   display: flex; gap: 2px; margin-bottom: 24px;
   border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 10;
+}
 }
 .mainTab {
   display: flex; align-items: center; gap: 6px;
