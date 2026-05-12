@@ -4,7 +4,7 @@ import { useToast } from './Toast'
 import styles from './ProfileTab.module.css'
 
 export default function ProfileTab() {
-  const { user, profile, updateProfile, updatePassword, signOut } = useAuth()
+  const { user, profile, updateProfile, updatePassword } = useAuth()
   const toast = useToast()
   const [editMode, setEditMode] = useState(null) // null | 'info' | 'password'
   const [loading, setLoading] = useState(false)

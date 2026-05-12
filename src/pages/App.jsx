@@ -66,7 +66,7 @@ export default function AppPage() {
       const target = parseInt(kmMatch[1].replace(/,/g, ''))
       return (target - (activeVehicle?.mileage || 0)) <= 2000
     }
-    const mmYYYY = s.match(/^(\d{1,2})[\/\-](\d{4})$/)
+    const mmYYYY = s.match(/^(\d{1,2})[/-](\d{4})$/)
     if (mmYYYY) {
       const due = new Date(parseInt(mmYYYY[2]), parseInt(mmYYYY[1]) - 1, 1)
       return (due - new Date()) / 86400000 <= 30

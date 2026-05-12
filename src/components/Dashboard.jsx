@@ -18,12 +18,10 @@ function fmtDate(s) {
   return d.toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
-// Parse a next_due string — supports "62000 km", "01/2026", "Jan 2026", "2026-01-01"
 function parseNextDue(str, lastDate, lastMileage, currentMileage) {
   if (!str) return null
   const s = str.trim()
 
-  // km pattern e.g. "62000 km" or "62000km" or "at 65000"
   const kmMatch = s.match(/(\d[\d,]+)\s*km/i) || s.match(/at\s*(\d[\d,]+)/i)
   if (kmMatch) {
     const targetKm = parseInt(kmMatch[1].replace(/,/g, ''))
@@ -31,8 +29,8 @@ function parseNextDue(str, lastDate, lastMileage, currentMileage) {
     return { type: 'mileage', targetKm, kmLeft, overdue: kmLeft <= 0 }
   }
 
-  // Date patterns: MM/YYYY, MM-YYYY, "Jan 2026", ISO date
-  const mmYYYY = s.match(/^(\d{1,2})[\/\-](\d{4})$/)
+  // Fix: use [/\-] without unnecessary escapes -> [/-]
+  const mmYYYY = s.match(/^(\d{1,2})[/-](\d{4})$/)
   if (mmYYYY) {
     const due = new Date(parseInt(mmYYYY[2]), parseInt(mmYYYY[1]) - 1, 1)
     const daysLeft = Math.round((due - new Date()) / 86400000)
@@ -48,7 +46,6 @@ function parseNextDue(str, lastDate, lastMileage, currentMileage) {
     }
   }
 
-  // ISO date
   const isoMatch = s.match(/^\d{4}-\d{2}-\d{2}$/)
   if (isoMatch) {
     const due = new Date(s + 'T00:00:00')
@@ -56,18 +53,10 @@ function parseNextDue(str, lastDate, lastMileage, currentMileage) {
     return { type: 'date', due, daysLeft, overdue: daysLeft < 0 }
   }
 
-  return null // unrecognised format — show as plain text
-}
-
-function ReminderBadge({ daysLeft, kmLeft, overdue }) {
-  if (overdue) return <span className={`${styles.badge} ${styles.badgeOverdue}`}>OVERDUE</span>
-  if (daysLeft !== undefined && daysLeft <= 30) return <span className={`${styles.badge} ${styles.badgeWarn}`}>DUE SOON</span>
-  if (kmLeft !== undefined && kmLeft <= 2000) return <span className={`${styles.badge} ${styles.badgeWarn}`}>DUE SOON</span>
-  return <span className={`${styles.badge} ${styles.badgeOk}`}>OK</span>
+  return null
 }
 
 export default function Dashboard({ vehicle, logs }) {
-  // ── Spending by category ──────────────────────────────
   const byCategory = useMemo(() => {
     const map = {}
     logs.forEach(l => {
@@ -83,7 +72,6 @@ export default function Dashboard({ vehicle, logs }) {
   const totalSpent = byCategory.reduce((s, x) => s + x.total, 0)
   const maxCat = byCategory[0]?.total || 1
 
-  // ── Spending by year ──────────────────────────────────
   const byYear = useMemo(() => {
     const map = {}
     logs.forEach(l => {
@@ -97,9 +85,7 @@ export default function Dashboard({ vehicle, logs }) {
   }, [logs])
   const maxYear = Math.max(...byYear.map(y => y.total), 1)
 
-  // ── Reminders ────────────────────────────────────────
   const reminders = useMemo(() => {
-    // For each log that has a next_due, find the most recent per category
     const latestPerCat = {}
     logs.forEach(l => {
       if (!l.next_due) return
@@ -111,7 +97,6 @@ export default function Dashboard({ vehicle, logs }) {
       const parsed = parseNextDue(l.next_due, l.date, l.mileage, vehicle?.mileage)
       return { log: l, parsed, raw: l.next_due }
     }).sort((a, b) => {
-      // Overdue first, then by urgency
       if (a.parsed?.overdue && !b.parsed?.overdue) return -1
       if (!a.parsed?.overdue && b.parsed?.overdue) return 1
       if (a.parsed?.type === 'date' && b.parsed?.type === 'date') return a.parsed.daysLeft - b.parsed.daysLeft
@@ -132,7 +117,6 @@ export default function Dashboard({ vehicle, logs }) {
   return (
     <div className={styles.wrap}>
 
-      {/* ── REMINDERS ─────────────────────────────── */}
       {reminders.length > 0 && (
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
@@ -193,7 +177,6 @@ export default function Dashboard({ vehicle, logs }) {
         </section>
       )}
 
-      {/* ── SPENDING BY CATEGORY ──────────────────── */}
       {byCategory.length > 0 && (
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
@@ -210,10 +193,7 @@ export default function Dashboard({ vehicle, logs }) {
                 <div className={styles.barTrack}>
                   <div
                     className={styles.barFill}
-                    style={{
-                      width: `${(total / maxCat) * 100}%`,
-                      background: CAT_COLORS[cat] || '#888'
-                    }}
+                    style={{ width: `${(total / maxCat) * 100}%`, background: CAT_COLORS[cat] || '#888' }}
                   />
                 </div>
                 <div className={styles.barValue}>€{total.toFixed(0)}</div>
@@ -224,7 +204,6 @@ export default function Dashboard({ vehicle, logs }) {
         </section>
       )}
 
-      {/* ── SPENDING BY YEAR ─────────────────────── */}
       {byYear.length > 0 && (
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
@@ -236,10 +215,7 @@ export default function Dashboard({ vehicle, logs }) {
               <div key={year} className={styles.yearCol}>
                 <div className={styles.yearAmount}>€{total.toFixed(0)}</div>
                 <div className={styles.yearBarWrap}>
-                  <div
-                    className={styles.yearBar}
-                    style={{ height: `${(total / maxYear) * 100}%` }}
-                  />
+                  <div className={styles.yearBar} style={{ height: `${(total / maxYear) * 100}%` }} />
                 </div>
                 <div className={styles.yearLabel}>{year}</div>
               </div>
@@ -248,7 +224,6 @@ export default function Dashboard({ vehicle, logs }) {
         </section>
       )}
 
-      {/* ── LOG COUNT BY CATEGORY ─────────────────── */}
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>SERVICE BREAKDOWN</h2>
